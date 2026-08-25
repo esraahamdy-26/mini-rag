@@ -37,3 +37,9 @@ cp .env.example .env
 ```
 
 Set your environment variables in the '.env' file. Like 'OPEN_API_KEY' value.
+
+### Run fast api server
+```bash
+ uvicorn main:app --reload  
+```
+
