@@ -1,9 +1,13 @@
 from fastapi import FastAPI, APIRouter
+import os
 
 base_router = APIRouter()
 
 @base_router.get("/")
-def welcome():
+async def welcome():
+    app_name = os.getenv("APP_NAME")
+    app_version = os.getenv("APP_VERSION")
     return {
-        "message": "Welcome to Mini RAG!"
+        "message": f"Welcome to {app_name}!",
+        "version": app_version
     }
